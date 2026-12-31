@@ -2,7 +2,7 @@
 
 Minecraft 1.19.2, Forge 43.5.0. Versions are pinned in `manifest.json`; run `python mods/install_mods.py` to fetch them, or import `packs/ia-apocalypse-1.0.0.mrpack`.
 
-22 files total: client gets 21 (17 shared + Rubidium, EntityCulling, ImmediatelyFast + optional Oculus), server gets 18 (17 shared + Alternate Current). Client-only mods must never sit in the server `mods/` folder.
+25 mods: client gets 23, server gets 21 (19 shared). Client-only: entityculling, immediatelyfast, rubidium, oculus. Server-only: alternate-current, moogs-voyager-structures. Client-only mods never go in the server `mods/` folder.
 
 ## Performance
 
@@ -35,6 +35,14 @@ Minecraft 1.19.2, Forge 43.5.0. Versions are pinned in `manifest.json`; run `pyt
 | [The Graveyard (Forge)](https://modrinth.com/mod/the-graveyard-forge) | 2.5.2 | yes | yes | Graveyard structures, undead mobs and bosses with loot. Town/ruin POIs for day 1 looting. |
 | [The Hordes](https://modrinth.com/mod/the-hordes) | 1.19.2-1.5.4 | yes | yes | Horde nights (waves of zombies from midnight to morning) plus optional zombie infection (curable with a golden apple). Day 1 PvE pressure. |
 
+## Structures
+
+| Mod | Version | Client | Server | What it does |
+|---|---|---|---|---|
+| [MVS - Moog's Voyager Structures](https://modrinth.com/mod/moogs-voyager-structures) | 4.1.2-1.19.2-forge | - | yes | 128 vanilla-style structures: barn, farm buildings, houses, ruins, towers, campsites, banners, windmill. |
+| [Structory](https://modrinth.com/mod/structory) | 1.3.1a | yes | yes | Atmospheric structures and ruins: abandoned chapel, old manor, graveyards, forest ruins, camps. |
+| [Structory: Towers](https://modrinth.com/mod/structory-towers) | 1.0.2 | yes | yes | Biome-themed towers: lighthouse, firetower, engineer tower, outposts, lookouts. |
+
 ## Libraries (auto-required)
 
 | Mod | Version | Client | Server | What it does |
@@ -46,10 +54,21 @@ Minecraft 1.19.2, Forge 43.5.0. Versions are pinned in `manifest.json`; run `pyt
 | [playerAnimator](https://modrinth.com/mod/playeranimator) | 1.0.2-forge | yes | yes | Player animation library (Better Combat). |
 | [Patchouli](https://modrinth.com/mod/patchouli) | 1.19.2-77-forge | yes | yes | In-game guide book backend; Simply Swords hands players its weapon guide through Patchouli on first join. |
 
+## Shader packs (client, `shaderpacks/`)
+
+| Pack | Version | Notes |
+|---|---|---|
+| [Complementary Shaders - Reimagined](https://modrinth.com/shader/complementary-reimagined) (default) | r5.10.1 | Default. Atmospheric lighting, soft fog, water and sky tuned for survival builds. |
+| [BSL Shaders](https://modrinth.com/shader/bsl-shaders) | 10.1.10 | Brighter, saturated look with strong water reflections. |
+| [Photon Shaders](https://modrinth.com/shader/photon-shader) | v1.4 | Realistic sky/atmosphere and detailed lighting; heavier than the other two. |
+
+Oculus is the shader loader (already in the client list). The mrpack places the packs and an `oculus.properties` that enables Complementary Reimagined on first launch. Switch in Options > Video Settings > Shader Packs.
+
 ## Notes
 
+- **Structures on the island:** the map is pre-generated, so modded structures will not generate in the existing chunks by themselves. Run the placement datapack once (see README) to put barns, ruins, lighthouse, town cluster and towers on the island. The mods still add their structures to any new chunks generated around the map.
 - **TaCZ guns** need a Gun Smith Table (`tacz:gun_smith_table`) and ammo crafting; default guns are in the jar. Extra gun packs go in `config/tacz/custom/` (client and server) and reload with `/tacz reload`.
-- **The Graveyard** structures (graveyards, crypts, overgrown villages) only generate in new chunks. On this pre-generated map expect the natural undead spawns and horde events, not the structures.
+- **The Graveyard** structures only generate in new chunks; its natural undead spawns and horde events work anywhere on the island.
 - **The Hordes** runs horde nights from midnight to morning and can infect players hit by zombies (cured with a golden apple by default). Both are config toggles.
 - **Combat Roll** is bound to `R`; invulnerability frames are off by default and live in `config/combatroll/server.json5` if you want them for Day 2.
 - **Oculus** is optional (shaders only; pairs with Rubidium). The installer includes it unless `--skip-optional` is passed.
@@ -63,3 +82,5 @@ Minecraft 1.19.2, Forge 43.5.0. Versions are pinned in `manifest.json`; run `pyt
 | [Apocalypse Now](https://modrinth.com/mod/apocalypse-now) | 3.0.5 | Curios 1.19.2-5.1.6.4 | Roaming infected, bleeding/zombification mechanics (config toggles), decayed world props |
 | [The Man From The Fog](https://modrinth.com/mod/the-man-from-the-fog) | 1.3 | GeckoLib (already in list) | Stalking horror mob; PvE only, distracting on Day 2 |
 | [Epic Fight](https://modrinth.com/mod/epic-fight) | 19.5.26 | - | Full melee animation/boss combat overhaul; replaces Better Combat, do not run both |
+| [Philips Ruins](https://modrinth.com/mod/philips-ruins) | 1.19.2-10.8 | - | 190 ancient ruin variants with loot tables; heavier ruin spam than Structory |
+| [When Dungeons Arise](https://modrinth.com/mod/when-dungeons-arise) | 2.1.56-1.19.2 | Cloth Config (already in list) | Big fantasy dungeons, airships, palaces; less vanilla-apocalypse |

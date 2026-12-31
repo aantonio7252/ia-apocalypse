@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Download the pinned IA Apocalypse mods from Modrinth.
+"""Download the pinned IA Apocalypse mods (and optionally shaderpacks) from Modrinth.
 
     python mods/install_mods.py                     # client-mods/ + server-mods/
     python mods/install_mods.py --side server --server-dir "C:/mc/server/mods"
     python mods/install_mods.py --side client --client-dir "%APPDATA%/.minecraft/mods"
+    python mods/install_mods.py --shaders           # also fetch shaderpacks/ (client)
     python mods/install_mods.py --skip-optional     # leave out Oculus (optional)
 
-Every file is checked against the sha1 and size in manifest.json.
+Every file is checked against the sha1 and size in manifest.json / shaderpacks.json.
 Stdlib only; Python 3.8+.
 """
 import argparse
@@ -55,6 +56,8 @@ def main() -> int:
     ap.add_argument("--client-dir", type=Path, default=REPO / "client-mods")
     ap.add_argument("--server-dir", type=Path, default=REPO / "server-mods")
     ap.add_argument("--skip-optional", action="store_true", help="skip mods marked optional (Oculus)")
+    ap.add_argument("--shaders", action="store_true", help="also download the pinned shaderpacks")
+    ap.add_argument("--shader-dir", type=Path, default=REPO / "shaderpacks")
     args = ap.parse_args()
 
     manifest = json.loads((HERE / "manifest.json").read_text(encoding="utf-8"))
@@ -76,6 +79,18 @@ def main() -> int:
             except Exception as exc:  # keep going, report at the end
                 failures += 1
                 print(f"  FAILED                 {m['filename']}: {exc}", file=sys.stderr)
+
+    if args.shaders:
+        shaders = json.loads((HERE / "shaderpacks.json").read_text(encoding="utf-8"))["shaderpacks"]
+        print(f"[shaders] {args.shader_dir}: {len(shaders)} packs")
+        for s in shaders:
+            try:
+                status = fetch(s, args.shader_dir)
+                print(f"  {status:22} {s['filename']}")
+            except Exception as exc:
+                failures += 1
+                print(f"  FAILED                 {s['filename']}: {exc}", file=sys.stderr)
+
     if failures:
         print(f"{failures} download(s) failed", file=sys.stderr)
         return 1

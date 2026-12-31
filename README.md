@@ -8,9 +8,11 @@ WorldPainter map and a Forge 1.19.2 mod list for the two-day IA event.
 ## What's here
 
 ```
-world/      WorldPainter map: 5760 chunks, 1280 x 1152 blocks, spawn 184 111 390
-mods/       manifest.json (pinned versions + sha1), MODLIST.md, installer scripts
-packs/      ia-apocalypse-1.0.0.mrpack — client pack for Prism Launcher / Modrinth App
+world/                 WorldPainter map: 5760 chunks, 1280 x 1152 box, island ~520 x 530, spawn 184 111 390
+mods/                  manifest.json + shaderpacks.json (pinned versions, sha1) + MODLIST.md + installer scripts
+packs/                 ia-apocalypse-1.0.0.mrpack — client pack for Prism Launcher / Modrinth App
+datapack/ia_structures structure-placement datapack for the pre-generated island
+extras/config/         oculus.properties (shaders on by default)
 ```
 
 ## Versions
@@ -22,14 +24,15 @@ packs/      ia-apocalypse-1.0.0.mrpack — client pack for Prism Launcher / Modr
 
 Option A — Prism Launcher or Modrinth App:
 
-1. Add instance -> Import from file -> `packs/ia-apocalypse-1.0.0.mrpack`. The pack pins Forge 43.5.0 and every mod version.
+1. Add instance -> Import from file -> `packs/ia-apocalypse-1.0.0.mrpack`. The pack pins Forge 43.5.0, every mod version and the three shader packs, and enables Complementary Reimagined.
 2. Join the server.
 
 Option B — manual:
 
 1. Create a Forge 1.19.2 (43.5.0) instance on Java 17.
-2. Run `python mods/install_mods.py --side client --client-dir <instance>/minecraft/mods`.
-3. Join the server.
+2. Run `python mods/install_mods.py --side client --client-dir <instance>/minecraft/mods --shaders --shader-dir <instance>/minecraft/shaderpacks`.
+3. Copy `extras/config/oculus.properties` to `<instance>/minecraft/config/`.
+4. Join the server.
 
 Everyone needs the same mod versions. The manifest is the source of truth.
 
@@ -38,9 +41,27 @@ Everyone needs the same mod versions. The manifest is the source of truth.
 1. Install a Forge 1.19.2 server, build 43.5.0, on Java 17.
 2. Copy `world/` into the server folder and set `level-name=world` in `server.properties`.
 3. Run `python mods/install_mods.py --side server --server-dir <server>/mods`.
-4. Start the server.
+4. Copy `datapack/ia_structures` into `<server>/world/datapacks/`.
+5. Start the server (or `/reload` if it was already running).
+6. In game as OP, or from the server console, run once:
 
-`--side server` installs 18 mods and leaves out the client-only ones (Rubidium, EntityCulling, ImmediatelyFast, Oculus). Do not put client-only mods in the server `mods/` folder. Client gets 21.
+```
+/function ia:place_all
+```
+
+That places 34 buildings on the island: the spawn-side settlement (houses, shed, well, stall, gallows), the north farm cluster (barn, windmill, wheat farm, grain bin, horse pen), the bay-mouth lighthouse, old manor, chapel and graveyard, engineer/fire/pillager/nomad/farmer towers and lookouts, castle and house ruins, a campsite, stone pillars, a log ruin, a beach bar and a boat in the bay. Every placement was computed from the map's block data with /place template, so buildings sit on the real terrain surface (WorldPainter chunks lack vanilla-noise heightmaps) and leftover jigsaw blocks are cleared. The list is in `datapack/ia_structures/data/ia/functions/place_all.mcfunction`. Running the function again places a second copy.
+
+`--side server` installs 21 mods and leaves out the client-only ones (Rubidium, EntityCulling, ImmediatelyFast, Oculus). Do not put client-only mods in the server `mods/` folder. Client gets 23 mods.
+
+## Shaders
+
+Oculus (Forge Iris) plus Rubidium are in the client list. Three shader packs are pinned in `mods/shaderpacks.json` and land in `shaderpacks/`:
+
+- Complementary Reimagined r5.10.1 — default, enabled by `extras/config/oculus.properties`
+- BSL 10.1.10
+- Photon v1.4
+
+Switch in Options > Video Settings > Shader Packs. The `oculus.properties` only sets the initial choice; the in-game menu overrides it.
 
 ## Mod list
 
