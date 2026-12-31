@@ -1,0 +1,4 @@
+client-mods/
+server-mods/
+server/
+*.log
