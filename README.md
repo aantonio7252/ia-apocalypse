@@ -5,6 +5,15 @@ WorldPainter map and a Forge 1.19.2 mod list for the two-day IA event.
 - **Day 1 — PvE:** loot the island for guns, melee weapons and special items while zombies, hordes and other undead are live.
 - **Day 2 — PvP:** battle royale with whatever you looted, last one standing.
 
+## Quick start (Windows, no install needed)
+
+1. Download `ia-apocalypse-server-1.0.0.zip` from Releases: https://github.com/aantonio7252/ia-apocalypse/releases/latest (328 MB; also kept locally at `dist/ia-apocalypse-server-1.0.0.zip`).
+2. Unzip anywhere and double-click `start.bat`. The zip carries Forge 43.5.0, Java 17, the 21 server mods, and the world already upgraded to 1.19.2 with all 34 structures placed.
+3. Wait for `Done` (1-2 min), then connect: `localhost` on that PC, `<LAN IP>:25565` on the same wifi, or a Tailscale/playit.gg address for remote players. Type `op <name>` and `whitelist add <name>` in the server window as needed.
+4. Clients import `packs/ia-apocalypse-1.0.0.mrpack` (Prism Launcher / Modrinth App) and join.
+
+The multi-step server section below is the manual path (fresh world, run `/function ia:place_all` yourself).
+
 ## What's here
 
 ```
